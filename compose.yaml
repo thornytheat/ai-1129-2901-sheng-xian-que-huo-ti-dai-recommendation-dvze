@@ -1,0 +1,11 @@
+name: search-workbench-2901
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-18200}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/healthz', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
