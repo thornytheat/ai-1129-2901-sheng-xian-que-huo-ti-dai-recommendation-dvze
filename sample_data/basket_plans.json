@@ -1,0 +1,304 @@
+{
+  "baskets": [
+    {
+      "id": "shared_last_unit",
+      "label": "同篮争用共享库存",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "MISS-B", "SUB-X", "SUB-Y"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 500,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-X", "SUB-Y"]
+        },
+        {
+          "line_id": "L2",
+          "missing_sku": "MISS-B",
+          "need_g": 500,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-X", "SUB-Y"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"}
+      ]
+    },
+    {
+      "id": "expiry_window",
+      "label": "逐行临期窗口拦截",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "MISS-B", "SUB-E", "SUB-F"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T09:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-E", "SUB-F"]
+        },
+        {
+          "line_id": "L2",
+          "missing_sku": "MISS-B",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T18:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-E", "SUB-F"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"}
+      ]
+    },
+    {
+      "id": "late_backfill",
+      "label": "晚到盘点补录不改原方案",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "SUB-Y", "SUB-Z"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 500,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-Y", "SUB-Z"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"},
+        {"at": "2026-11-29T09:30:00+08:00", "kind": "decision"}
+      ]
+    },
+    {
+      "id": "upstream_shrink",
+      "label": "上游更新超量后整篮重算",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "MISS-B", "SUB-X", "SUB-Y"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 500,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-X", "SUB-Y"]
+        },
+        {
+          "line_id": "L2",
+          "missing_sku": "MISS-B",
+          "need_g": 500,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-X", "SUB-Y"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"},
+        {"at": "2026-11-29T09:00:00+08:00", "kind": "stock_update"},
+        {"at": "2026-11-29T09:30:00+08:00", "kind": "decision"}
+      ]
+    },
+    {
+      "id": "fulfillment_over_preference",
+      "label": "保行数优先于保首选",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "MISS-B", "SUB-P", "SUB-Q"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-P", "SUB-Q"]
+        },
+        {
+          "line_id": "L2",
+          "missing_sku": "MISS-B",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-P"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"}
+      ]
+    },
+    {
+      "id": "rank_tiebreak",
+      "label": "同补齐行数下保推荐顺位",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "MISS-B", "SUB-P", "SUB-Q"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-P", "SUB-Q"]
+        },
+        {
+          "line_id": "L2",
+          "missing_sku": "MISS-B",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-P", "SUB-Q"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"}
+      ]
+    },
+    {
+      "id": "single_option_line",
+      "label": "争最后一件时单行替代落空",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "MISS-B", "SUB-R", "SUB-S"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-R", "SUB-S"]
+        },
+        {
+          "line_id": "L2",
+          "missing_sku": "MISS-B",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-R"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"}
+      ]
+    },
+    {
+      "id": "last_unit_to_unique_line",
+      "label": "最后一件优先唯一替代行",
+      "branch": "浦东三仓",
+      "sku_scope": ["MISS-A", "MISS-B", "SUB-T", "SUB-U"],
+      "lines": [
+        {
+          "line_id": "L1",
+          "missing_sku": "MISS-A",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-T", "SUB-U"]
+        },
+        {
+          "line_id": "L2",
+          "missing_sku": "MISS-B",
+          "need_g": 250,
+          "arrival_at": "2026-11-29T10:00:00+08:00",
+          "min_shelf_hours": 6,
+          "delivery_chains": ["cold", "ambient"],
+          "excluded_allergens": [],
+          "allow_brand_change": true,
+          "cost_cap": 30,
+          "candidate_ranking": ["SUB-T"]
+        }
+      ],
+      "timeline": [
+        {"at": "2026-11-29T08:30:00+08:00", "kind": "decision"}
+      ]
+    }
+  ],
+  "products": [
+    {"sku": "MISS-A", "name": "缺货商品甲", "brand": "禾风", "chain": "cold", "grams": 250, "price": 7, "allergens": []},
+    {"sku": "MISS-B", "name": "缺货商品乙", "brand": "禾风", "chain": "cold", "grams": 250, "price": 7, "allergens": []},
+    {"sku": "SUB-X", "name": "替代 X 500g", "brand": "北麦", "chain": "cold", "grams": 500, "price": 10, "allergens": []},
+    {"sku": "SUB-Y", "name": "替代 Y 500g", "brand": "谷巷", "chain": "ambient", "grams": 500, "price": 11, "allergens": []},
+    {"sku": "SUB-Z", "name": "补录替代 Z 500g", "brand": "谷巷", "chain": "ambient", "grams": 500, "price": 12, "allergens": []},
+    {"sku": "SUB-E", "name": "短保替代 E 250g", "brand": "海桥", "chain": "cold", "grams": 250, "price": 9, "allergens": []},
+    {"sku": "SUB-F", "name": "长保替代 F 250g", "brand": "海桥", "chain": "ambient", "grams": 250, "price": 9, "allergens": []},
+    {"sku": "SUB-P", "name": "首选替代 P 250g", "brand": "牧乐", "chain": "cold", "grams": 250, "price": 8, "allergens": []},
+    {"sku": "SUB-Q", "name": "次选替代 Q 250g", "brand": "牧乐", "chain": "ambient", "grams": 250, "price": 8, "allergens": []},
+    {"sku": "SUB-R", "name": "紧俏替代 R 250g", "brand": "山云", "chain": "cold", "grams": 250, "price": 8, "allergens": []},
+    {"sku": "SUB-S", "name": "充裕替代 S 250g", "brand": "山云", "chain": "ambient", "grams": 250, "price": 8, "allergens": []},
+    {"sku": "SUB-T", "name": "紧俏替代 T 250g", "brand": "山云", "chain": "cold", "grams": 250, "price": 8, "allergens": []},
+    {"sku": "SUB-U", "name": "充裕替代 U 250g", "brand": "山云", "chain": "ambient", "grams": 250, "price": 8, "allergens": []}
+  ],
+  "inventory_events": [
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 2, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-X"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 10, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-Y"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 10, "pending": 0, "hold": 0, "expires": "2026-11-29T15:00:00+08:00", "sku": "SUB-E"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 10, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-F"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 1, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-P"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 10, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-Q"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:50:00+08:00", "recorded": "2026-11-29T08:55:00+08:00", "version": 2, "on_shelf": 0, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-X"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T09:10:00+08:00", "version": 1, "on_shelf": 5, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-Z"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 1, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-R"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 0, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-S"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 1, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-T"},
+    {"branch": "浦东三仓", "effective": "2026-11-29T08:00:00+08:00", "recorded": "2026-11-29T08:05:00+08:00", "version": 1, "on_shelf": 10, "pending": 0, "hold": 0, "expires": "2026-11-30T16:00:00+08:00", "sku": "SUB-U"}
+  ]
+}

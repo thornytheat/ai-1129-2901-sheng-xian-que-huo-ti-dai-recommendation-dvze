@@ -5,6 +5,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from .allocation_desk.dataloader import basket_choices
+from .allocation_desk.service import ledger_view
 from .presentation import export_run
 from .scenarios import UnknownScenario, choices
 from .workflow import NAME, replay
@@ -19,6 +21,11 @@ def desk():
     return FileResponse(WEB / 'index.html')
 
 
+@app.get('/basket', include_in_schema=False)
+def basket_desk():
+    return FileResponse(WEB / 'basket.html')
+
+
 @app.get('/healthz')
 def health():
     return {'status': 'ready', 'project': NAME}
@@ -27,6 +34,19 @@ def health():
 @app.get('/api/scenarios')
 def list_scenarios():
     return {'items': choices()}
+
+
+@app.get('/api/baskets')
+def list_baskets():
+    return {'items': basket_choices()}
+
+
+@app.get('/api/basket-replay/{basket}')
+def run_basket(basket: str):
+    try:
+        return ledger_view(basket)
+    except LookupError as error:
+        raise HTTPException(404, '该整篮场景不存在') from error
 
 
 @app.get('/api/replay/{scenario}')

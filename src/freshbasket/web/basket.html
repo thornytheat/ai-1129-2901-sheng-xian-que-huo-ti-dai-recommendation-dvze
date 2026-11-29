@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整篮缺货替代分配</title>
+<link rel="stylesheet" href="/static/desk.css">
+<script defer src="/static/basket.js"></script>
+</head>
+<body><div class="desk">
+  <aside class="rail">
+    <a href="/" class="brand">FRESH / SHELF</a>
+    <nav aria-label="业务模块">
+      <a class="nav-link" href="/">单行回放工作台</a>
+      <a class="nav-link nav-active" href="/basket" aria-current="page">整篮分配工作台</a>
+    </nav>
+  </aside>
+  <div class="work">
+    <header class="mast">
+      <div><p class="eyebrow">前置仓拣货组长</p><h1>整篮缺货替代分配</h1>
+      <p class="stage-summary">同一购物篮多条缺货行联合出方案：先最大化补齐行数，再保各行候选顺位；共享库存按同仓可售量守恒分配。</p></div>
+      <form id="form" class="controls">
+        <label>整篮场景<select id="basket" disabled></select></label>
+        <button id="run" type="submit" disabled>执行回放</button>
+      </form>
+    </header>
+    <main class="content">
+      <dl class="kpis" id="metrics" aria-label="账本指标"></dl>
+      <section class="panel secondary" aria-labelledby="ledger-title">
+        <h2 id="ledger-title">决策账本（只追加，不改写历史决策）</h2>
+        <ol class="trace-list" id="ledger-list"></ol>
+      </section>
+      <section class="panel primary" aria-labelledby="plan-title">
+        <header><h2 id="plan-title">替代方案明细</h2><p id="plan-summary" class="stage-summary"></p></header>
+        <div id="records"></div>
+      </section>
+    </main>
+    <footer class="statusbar">
+      <strong role="status" id="status">正在读取整篮场景</strong>
+      <span id="case-name"></span><a href="/docs">接口文档</a>
+    </footer>
+  </div>
+</div></body>
+</html>
